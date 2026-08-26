@@ -1,0 +1,283 @@
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x00000000         0x00010000         xr
+SRAM             0x20000000         0x00002000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD D:\Git\LinDriverDevelopment\builds\out\startup.o
+LOAD D:\Git\LinDriverDevelopment\builds\out\main.o
+LOAD D:\Git\LinDriverDevelopment\builds\out\gpio.o
+LOAD D:\Git\LinDriverDevelopment\builds\out\clock.o
+LOAD D:\Git\LinDriverDevelopment\builds\out\timer.o
+LOAD D:\Git\LinDriverDevelopment\builds\out\irq.o
+LOAD D:\Git\LinDriverDevelopment\builds\out\nvic.o
+LOAD D:\Git\LinDriverDevelopment\builds\out\uart.o
+LOAD D:\Git\LinDriverDevelopment\builds\out\lin.o
+LOAD C:\PROGRA~2\GNUARM~1\102021~1.10\lib\gcc\ARM-NO~1\103~1.1\thumb\v6-m\nofp\\libgcc.a
+
+.text           0x00000000     0x1d58
+ *(.isr_vector)
+ .isr_vector    0x00000000       0x94 D:\Git\LinDriverDevelopment\builds\out\startup.o
+ *(.text)
+ .text          0x00000094       0x4c D:\Git\LinDriverDevelopment\builds\out\startup.o
+                0x00000094                Reset_Handler
+                0x000000c4                DMA_Handler
+                0x000000c4                Reserved_2
+                0x000000c4                HardFault_Handler
+                0x000000c4                VCMP_Handler
+                0x000000c4                PCNT_0_Handler
+                0x000000c4                GPIO_ODD_Handler
+                0x000000c4                GPIO_EVEN_Handler
+                0x000000c4                NMI_Handler
+                0x000000c4                Reserved_8
+                0x000000c4                TIMER_0_Handler
+                0x000000c4                Reserved_4
+                0x000000c4                I2C_0_Handler
+                0x000000c4                USART_0_TX_Handler
+                0x000000c4                RTC_Handler
+                0x000000c4                Reserved_6
+                0x000000c4                CMU_Handler
+                0x000000c4                PendSV
+                0x000000c4                Reserved_0
+                0x000000c4                Reserved_1
+                0x000000c4                USB_Handler
+                0x000000c4                Systic_Handler
+                0x000000c4                USART_1_RX_Handler
+                0x000000c4                Reserved_3
+                0x000000c4                ADC_0_Handler
+                0x000000c4                LE_UART_0_Handler
+                0x000000c4                MSC_Handler
+                0x000000c4                USART_0_RX_Handler
+                0x000000c4                Reserved_5
+                0x000000c4                Reserved_7
+                0x000000c4                SVCall
+                0x000000c4                ACMP_0_Handler
+                0x000000c4                TIMER_2_Handler
+                0x000000c4                USART_1_TX_Handler
+                0x000000c4                AES_Handler
+ .text          0x000000e0      0x150 D:\Git\LinDriverDevelopment\builds\out\main.o
+                0x000000e0                main
+                0x000001bc                Timer_1_Isr
+                0x000001e8                Usart_0_Tx_Isr
+                0x00000200                Usart_0_Rx_Isr
+ .text          0x00000230      0xab4 D:\Git\LinDriverDevelopment\builds\out\gpio.o
+                0x00000c0c                Gpio_InitPin
+                0x00000c40                Gpio_write
+                0x00000caa                Gpio_toggle
+ .text          0x00000ce4       0x48 D:\Git\LinDriverDevelopment\builds\out\clock.o
+                0x00000ce4                Clock_Init
+ .text          0x00000d2c      0x2ec D:\Git\LinDriverDevelopment\builds\out\timer.o
+                0x00000d2c                Timer_SetMode
+                0x00000ec0                Timer_SetState
+                0x00000f28                Timer_SetTopValue
+                0x00000f66                Timer_InterruptEnable
+                0x00000f84                Timer_Init
+                0x00000fcc                Timer_ClearInterruptFlag
+ .text          0x00001018       0x2a D:\Git\LinDriverDevelopment\builds\out\irq.o
+                0x00001018                IRQ_Timer_1
+                0x00001026                IRQ_Usart_0_Tx
+                0x00001034                IRQ_Usart_0_Rx
+ *fill*         0x00001042        0x2 
+ .text          0x00001044       0x50 D:\Git\LinDriverDevelopment\builds\out\nvic.o
+                0x00001044                Enable_Interrupts
+                0x00001050                Disable_Interrupts
+                0x0000105c                Initiallize_InterruptController
+ .text          0x00001094      0x694 D:\Git\LinDriverDevelopment\builds\out\uart.o
+                0x0000139a                Usart_SetClkDiv
+                0x00001580                Usart_Init
+                0x000015ee                Usart_SendData
+                0x00001630                Usart_ReceiveData
+                0x00001654                Usart_PrintData
+                0x000016a4                Usart_EnableInterrupt
+                0x000016d8                Usart_0_ClearInterruptFlag
+                0x00001700                Usart_0_RX_ClearInterruptFlag
+ .text          0x00001728      0x518 D:\Git\LinDriverDevelopment\builds\out\lin.o
+                0x00001bc4                Lin_SendFrame
+                0x00001c08                Lin_SendResponse
+ *(.rodata)
+ .rodata        0x00001c40       0x10 D:\Git\LinDriverDevelopment\builds\out\main.o
+ .rodata        0x00001c50       0x40 D:\Git\LinDriverDevelopment\builds\out\gpio.o
+ .rodata        0x00001c90       0x2c D:\Git\LinDriverDevelopment\builds\out\timer.o
+ .rodata        0x00001cbc       0x68 D:\Git\LinDriverDevelopment\builds\out\uart.o
+ .rodata        0x00001d24       0x34 D:\Git\LinDriverDevelopment\builds\out\lin.o
+                0x00001d58                . = ALIGN (0x4)
+                0x00001d58                _endOfText = .
+
+.glue_7         0x00001d58        0x0
+ .glue_7        0x00001d58        0x0 linker stubs
+
+.glue_7t        0x00001d58        0x0
+ .glue_7t       0x00001d58        0x0 linker stubs
+
+.vfp11_veneer   0x00001d58        0x0
+ .vfp11_veneer  0x00001d58        0x0 linker stubs
+
+.v4_bx          0x00001d58        0x0
+ .v4_bx         0x00001d58        0x0 linker stubs
+
+.iplt           0x00001d58        0x0
+ .iplt          0x00001d58        0x0 D:\Git\LinDriverDevelopment\builds\out\startup.o
+
+.rel.dyn        0x00001d58        0x0
+ .rel.iplt      0x00001d58        0x0 D:\Git\LinDriverDevelopment\builds\out\startup.o
+
+.data           0x20000000        0x8 load address 0x00001d58
+                0x20000000                _startOfData = .
+ *(.data)
+ .data          0x20000000        0x0 D:\Git\LinDriverDevelopment\builds\out\startup.o
+ .data          0x20000000        0x8 D:\Git\LinDriverDevelopment\builds\out\main.o
+                0x20000000                data_bytes
+ .data          0x20000008        0x0 D:\Git\LinDriverDevelopment\builds\out\gpio.o
+ .data          0x20000008        0x0 D:\Git\LinDriverDevelopment\builds\out\clock.o
+ .data          0x20000008        0x0 D:\Git\LinDriverDevelopment\builds\out\timer.o
+ .data          0x20000008        0x0 D:\Git\LinDriverDevelopment\builds\out\irq.o
+ .data          0x20000008        0x0 D:\Git\LinDriverDevelopment\builds\out\nvic.o
+ .data          0x20000008        0x0 D:\Git\LinDriverDevelopment\builds\out\uart.o
+ .data          0x20000008        0x0 D:\Git\LinDriverDevelopment\builds\out\lin.o
+                0x20000008                . = ALIGN (0x4)
+                0x20000008                _endOfData = .
+                0x00001d58                data_load_start = LOADADDR (.data)
+
+.igot.plt       0x20000008        0x0 load address 0x00001d60
+ .igot.plt      0x20000008        0x0 D:\Git\LinDriverDevelopment\builds\out\startup.o
+
+.bss            0x20000008       0x1c load address 0x00001d60
+                0x20000008                _startOfBss = .
+ *(.bss)
+ .bss           0x20000008        0x0 D:\Git\LinDriverDevelopment\builds\out\startup.o
+ .bss           0x20000008       0x19 D:\Git\LinDriverDevelopment\builds\out\main.o
+                0x20000008                timer
+                0x20000010                usart
+                0x20000018                lin
+                0x20000020                buffer
+ .bss           0x20000021        0x0 D:\Git\LinDriverDevelopment\builds\out\gpio.o
+ .bss           0x20000021        0x0 D:\Git\LinDriverDevelopment\builds\out\clock.o
+ .bss           0x20000021        0x0 D:\Git\LinDriverDevelopment\builds\out\timer.o
+ .bss           0x20000021        0x0 D:\Git\LinDriverDevelopment\builds\out\irq.o
+ .bss           0x20000021        0x0 D:\Git\LinDriverDevelopment\builds\out\nvic.o
+ .bss           0x20000021        0x0 D:\Git\LinDriverDevelopment\builds\out\uart.o
+ .bss           0x20000021        0x0 D:\Git\LinDriverDevelopment\builds\out\lin.o
+                0x20000024                . = ALIGN (0x4)
+ *fill*         0x20000021        0x3 
+                0x20000024                _endOfBss = .
+                0x20001024                stackptr = (. + 0x1000)
+OUTPUT(D:\Git\LinDriverDevelopment\builds\startup.axf elf32-littlearm)
+LOAD linker stubs
+
+.ARM.attributes
+                0x00000000       0x2b
+ .ARM.attributes
+                0x00000000       0x14 D:\Git\LinDriverDevelopment\builds\out\startup.o
+ .ARM.attributes
+                0x00000014       0x2c D:\Git\LinDriverDevelopment\builds\out\main.o
+ .ARM.attributes
+                0x00000040       0x2c D:\Git\LinDriverDevelopment\builds\out\gpio.o
+ .ARM.attributes
+                0x0000006c       0x2c D:\Git\LinDriverDevelopment\builds\out\clock.o
+ .ARM.attributes
+                0x00000098       0x2c D:\Git\LinDriverDevelopment\builds\out\timer.o
+ .ARM.attributes
+                0x000000c4       0x2c D:\Git\LinDriverDevelopment\builds\out\irq.o
+ .ARM.attributes
+                0x000000f0       0x2c D:\Git\LinDriverDevelopment\builds\out\nvic.o
+ .ARM.attributes
+                0x0000011c       0x2c D:\Git\LinDriverDevelopment\builds\out\uart.o
+ .ARM.attributes
+                0x00000148       0x2c D:\Git\LinDriverDevelopment\builds\out\lin.o
+
+.comment        0x00000000       0x49
+ .comment       0x00000000       0x49 D:\Git\LinDriverDevelopment\builds\out\main.o
+                                 0x4a (size before relaxing)
+ .comment       0x00000049       0x4a D:\Git\LinDriverDevelopment\builds\out\gpio.o
+ .comment       0x00000049       0x4a D:\Git\LinDriverDevelopment\builds\out\clock.o
+ .comment       0x00000049       0x4a D:\Git\LinDriverDevelopment\builds\out\timer.o
+ .comment       0x00000049       0x4a D:\Git\LinDriverDevelopment\builds\out\irq.o
+ .comment       0x00000049       0x4a D:\Git\LinDriverDevelopment\builds\out\nvic.o
+ .comment       0x00000049       0x4a D:\Git\LinDriverDevelopment\builds\out\uart.o
+ .comment       0x00000049       0x4a D:\Git\LinDriverDevelopment\builds\out\lin.o
+
+.debug_line     0x00000000     0x105b
+ .debug_line    0x00000000       0x7e D:\Git\LinDriverDevelopment\builds\out\startup.o
+ .debug_line    0x0000007e      0x12e D:\Git\LinDriverDevelopment\builds\out\main.o
+ .debug_line    0x000001ac      0x577 D:\Git\LinDriverDevelopment\builds\out\gpio.o
+ .debug_line    0x00000723       0xc1 D:\Git\LinDriverDevelopment\builds\out\clock.o
+ .debug_line    0x000007e4      0x1ae D:\Git\LinDriverDevelopment\builds\out\timer.o
+ .debug_line    0x00000992       0x70 D:\Git\LinDriverDevelopment\builds\out\irq.o
+ .debug_line    0x00000a02       0xa0 D:\Git\LinDriverDevelopment\builds\out\nvic.o
+ .debug_line    0x00000aa2      0x324 D:\Git\LinDriverDevelopment\builds\out\uart.o
+ .debug_line    0x00000dc6      0x295 D:\Git\LinDriverDevelopment\builds\out\lin.o
+
+.debug_info     0x00000000     0x2bf1
+ .debug_info    0x00000000       0x26 D:\Git\LinDriverDevelopment\builds\out\startup.o
+ .debug_info    0x00000026      0xaaa D:\Git\LinDriverDevelopment\builds\out\main.o
+ .debug_info    0x00000ad0      0x787 D:\Git\LinDriverDevelopment\builds\out\gpio.o
+ .debug_info    0x00001257      0x21f D:\Git\LinDriverDevelopment\builds\out\clock.o
+ .debug_info    0x00001476      0x507 D:\Git\LinDriverDevelopment\builds\out\timer.o
+ .debug_info    0x0000197d       0x7f D:\Git\LinDriverDevelopment\builds\out\irq.o
+ .debug_info    0x000019fc       0xb0 D:\Git\LinDriverDevelopment\builds\out\nvic.o
+ .debug_info    0x00001aac      0x839 D:\Git\LinDriverDevelopment\builds\out\uart.o
+ .debug_info    0x000022e5      0x90c D:\Git\LinDriverDevelopment\builds\out\lin.o
+
+.debug_abbrev   0x00000000      0x833
+ .debug_abbrev  0x00000000       0x14 D:\Git\LinDriverDevelopment\builds\out\startup.o
+ .debug_abbrev  0x00000014      0x13a D:\Git\LinDriverDevelopment\builds\out\main.o
+ .debug_abbrev  0x0000014e      0x17e D:\Git\LinDriverDevelopment\builds\out\gpio.o
+ .debug_abbrev  0x000002cc       0x71 D:\Git\LinDriverDevelopment\builds\out\clock.o
+ .debug_abbrev  0x0000033d      0x12a D:\Git\LinDriverDevelopment\builds\out\timer.o
+ .debug_abbrev  0x00000467       0x39 D:\Git\LinDriverDevelopment\builds\out\irq.o
+ .debug_abbrev  0x000004a0       0x71 D:\Git\LinDriverDevelopment\builds\out\nvic.o
+ .debug_abbrev  0x00000511      0x177 D:\Git\LinDriverDevelopment\builds\out\uart.o
+ .debug_abbrev  0x00000688      0x1ab D:\Git\LinDriverDevelopment\builds\out\lin.o
+
+.debug_aranges  0x00000000      0x120
+ .debug_aranges
+                0x00000000       0x20 D:\Git\LinDriverDevelopment\builds\out\startup.o
+ .debug_aranges
+                0x00000020       0x20 D:\Git\LinDriverDevelopment\builds\out\main.o
+ .debug_aranges
+                0x00000040       0x20 D:\Git\LinDriverDevelopment\builds\out\gpio.o
+ .debug_aranges
+                0x00000060       0x20 D:\Git\LinDriverDevelopment\builds\out\clock.o
+ .debug_aranges
+                0x00000080       0x20 D:\Git\LinDriverDevelopment\builds\out\timer.o
+ .debug_aranges
+                0x000000a0       0x20 D:\Git\LinDriverDevelopment\builds\out\irq.o
+ .debug_aranges
+                0x000000c0       0x20 D:\Git\LinDriverDevelopment\builds\out\nvic.o
+ .debug_aranges
+                0x000000e0       0x20 D:\Git\LinDriverDevelopment\builds\out\uart.o
+ .debug_aranges
+                0x00000100       0x20 D:\Git\LinDriverDevelopment\builds\out\lin.o
+
+.debug_str      0x00000000     0x15f2
+ .debug_str     0x00000000       0x59 D:\Git\LinDriverDevelopment\builds\out\startup.o
+ .debug_str     0x00000059      0xb95 D:\Git\LinDriverDevelopment\builds\out\main.o
+                                0xc31 (size before relaxing)
+ .debug_str     0x00000bee      0x268 D:\Git\LinDriverDevelopment\builds\out\gpio.o
+                                0x5f4 (size before relaxing)
+ .debug_str     0x00000e56      0x1ed D:\Git\LinDriverDevelopment\builds\out\clock.o
+                                0x2c2 (size before relaxing)
+ .debug_str     0x00001043      0x142 D:\Git\LinDriverDevelopment\builds\out\timer.o
+                                0x4be (size before relaxing)
+ .debug_str     0x00001185       0x55 D:\Git\LinDriverDevelopment\builds\out\irq.o
+                                0x12e (size before relaxing)
+ .debug_str     0x000011da       0x88 D:\Git\LinDriverDevelopment\builds\out\nvic.o
+                                0x15d (size before relaxing)
+ .debug_str     0x00001262      0x226 D:\Git\LinDriverDevelopment\builds\out\uart.o
+                                0x7c3 (size before relaxing)
+ .debug_str     0x00001488      0x16a D:\Git\LinDriverDevelopment\builds\out\lin.o
+                                0x80e (size before relaxing)
+
+.debug_frame    0x00000000      0x898
+ .debug_frame   0x00000000       0x84 D:\Git\LinDriverDevelopment\builds\out\main.o
+ .debug_frame   0x00000084      0x2b0 D:\Git\LinDriverDevelopment\builds\out\gpio.o
+ .debug_frame   0x00000334       0x2c D:\Git\LinDriverDevelopment\builds\out\clock.o
+ .debug_frame   0x00000360      0x110 D:\Git\LinDriverDevelopment\builds\out\timer.o
+ .debug_frame   0x00000470       0x64 D:\Git\LinDriverDevelopment\builds\out\irq.o
+ .debug_frame   0x000004d4       0x64 D:\Git\LinDriverDevelopment\builds\out\nvic.o
+ .debug_frame   0x00000538      0x1f0 D:\Git\LinDriverDevelopment\builds\out\uart.o
+ .debug_frame   0x00000728      0x170 D:\Git\LinDriverDevelopment\builds\out\lin.o
